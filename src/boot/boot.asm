@@ -42,7 +42,7 @@ bits 16
 load_kernel:
 	pusha
 	mov ah, 0x02	; bios read
-	mov al, 2	; 2 sectors
+	mov al, KERNEL_SECTORS ; set in Makefile
 	mov ch, 0	; cylinder 0
 	mov cl, 2	; sector 2
 	mov dh, 0	; head 0
