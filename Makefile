@@ -1,7 +1,7 @@
 CC     := i686-elf-gcc
 LD     := i686-elf-ld
 ASM    := nasm
-CFLAGS := -ffreestanding -nostdlib -ffunction-sections
+CFLAGS := -ffreestanding -nostdlib -ffunction-sections -Wall -Wextra
 
 # sectors the bootloader loads
 KERNEL_SECTORS := 8
