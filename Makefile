@@ -1,7 +1,8 @@
-CC     := i686-elf-gcc
-LD     := i686-elf-ld
-ASM    := nasm
-CFLAGS := -ffreestanding -nostdlib -ffunction-sections -Wall -Wextra
+CC      := i686-elf-gcc
+LD      := i686-elf-ld
+ASM     := nasm
+CFLAGS  := -ffreestanding -nostdlib -ffunction-sections -Wall -Wextra -I src
+LDFLAGS := -lgcc
 
 # sectors the bootloader loads
 KERNEL_SECTORS := 8
@@ -14,7 +15,7 @@ build/boot.bin: src/boot/boot.asm Makefile | build
 	$(ASM) -f bin -DKERNEL_SECTORS=$(KERNEL_SECTORS) $< -o $@
 
 build/kernel.bin: src/kernel/kernel.c linker.ld Makefile | build
-	$(CC) $(CFLAGS) -c $< -o build/kernel.o
+	$(CC) $(CFLAGS) -c $< -o build/kernel.o $(LDFLAGS)
 	$(LD) -T linker.ld --defsym=KERNEL_SECTORS=$(KERNEL_SECTORS) build/kernel.o -o $@
 
 build:
